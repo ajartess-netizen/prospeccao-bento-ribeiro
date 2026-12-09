@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospecção Bento Ribeiro</title>
+<meta name="claude:search" content="Painel de prospecção de negócios locais de Bento Ribeiro e bairros vizinhos no Rio de Janeiro, levantados no Google Maps. Mostra quem não tem site, quem tem só rede social e quem tem site com problema, sugere o serviço certo para cada um com uma prévia gratuita e sem compromisso e gera a mensagem de abordagem pronta para copiar ou abrir no WhatsApp. Lista de leads com filtros por bairro, nicho e necessidade, no estilo de um CRM simples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sales desk's working sheet: direct, numeric, ready to act on.
+   IDEA: a prospecting ledger: every shop on the street, sorted by what it is missing.
+   PICTURE: the per-niche bars of "no own website", then the lead cards themselves.
+   COLOUR and TYPE: white, ink #101418, one warm-yellow slab on the key figure, slate; Manrope.
+   LAYOUT: finding + figures, niche bars, packages with editable prices, then the filterable lead list. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#5b6672,#9aa6b2);--ln:light-dark(#e3e7eb,#2a323a);--card:light-dark(#f6f7f9,#171d23);--y:#ffd84a;--yi:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:800;max-width:22ch}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.sub{color:var(--sl);margin:0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.k{border:1px solid var(--ln);border-radius:12px;padding:14px 16px;cursor:pointer;background:var(--bg);text-align:left;color:inherit;font:inherit}
+.k:hover,.k:focus-visible{border-color:var(--ink);outline:none}
+.k b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800}
+.k span{color:var(--sl);font-size:14px}
+.k.key{background:var(--y);border-color:var(--y);color:var(--yi)}.k.key span{color:#3d3a2a}
+.bars{display:grid;gap:6px;margin-top:18px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:12px;align-items:center;background:none;border:0;color:inherit;font:inherit;padding:4px 0;cursor:pointer;text-align:left}
+.bar:hover .tr,.bar:focus-visible .tr{outline:2px solid var(--ink)}
+.tr{height:18px;background:var(--card);border-radius:4px;overflow:hidden;display:flex}
+.tr i{display:block;height:100%}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--sl);margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.p{border:1px solid var(--ln);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.p h3{margin:0;font-size:17px}.p small{color:var(--sl);font-size:14px;flex:1}
+.pv{font-size:15px;background:var(--y);color:var(--yi);border-radius:8px;padding:8px 10px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}.me label{font-size:13px;color:var(--sl);display:grid;gap:2px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.wa{background:#128c4a;border-color:#128c4a;color:#fff}.btn.wa:hover{background:#0e7a40}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--ln)}.btn.on{background:var(--y);color:var(--yi);border-color:var(--y)}
+.cnt{color:var(--sl);font-size:15px;margin-left:auto}
+.list{display:grid;gap:12px;margin-top:16px}
+.c{border:1px solid var(--ln);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.c h3{margin:0 0 2px;font-size:18px;line-height:1.25}
+.m{color:var(--sl);font-size:14px}.m a{color:inherit}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);margin:8px 6px 0 0}
+.tag i{width:8px;height:8px;border-radius:50%}
+.why{font-size:14px;margin-top:6px}
+.msg{white-space:pre-wrap;background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+.offer{font-weight:700;margin-bottom:8px;font-size:15px}.offer s{color:var(--sl);font-weight:400}
+.c .row{margin-top:10px}.c select{width:auto;min-width:150px}
+#qbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px);display:none;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+#qbar.on{display:block}#qbar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#qbar .who{flex:1 1 260px;font-size:15px}#qbar .who b{display:block;font-size:17px}
+#qbar .btn.g{color:var(--bg);border-color:rgba(255,255,255,.35)}
+.empty{padding:40px;text-align:center;color:var(--sl);border:1px dashed var(--ln);border-radius:12px}
+.note{font-size:13px;color:var(--sl);margin-top:14px}
+hr{border:0;border-top:1px solid var(--ln);margin:0}
+@media(max-width:760px){.c{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 70px}.bar em{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="ttl">Negócios perto de Bento Ribeiro sem site próprio</h1>
+  <p class="sub" id="sub">Levantamento feito no Google Maps em 8 de dezembro de 2026.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<hr>
+<section class="band"><div class="wrap">
+  <h2>Onde falta site, por nicho</h2>
+  <p class="sub">Entre os negócios conferidos na ficha do Google, a parte de cada nicho que não tem site próprio ou tem um site com problema. Clique num nicho para ver os leads dele.</p>
+  <div class="bars" id="bars"></div>
+  <div class="leg" id="leg"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+  <h2>Prévia sem compromisso</h2>
+  <p class="sub">Cada negócio recebe uma prévia gratuita do serviço que resolve a sua necessidade. Preencha os seus dados: todas as mensagens se atualizam na hora.</p>
+  <div class="pk" id="pk"></div>
+  <div class="me">
+    <label>Seu nome<input id="meName" placeholder="Ex.: Ana Souza"></label>
+    <label>Como você se apresenta<input id="meRole"></label>
+  </div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+  <h2>Leads e mensagens</h2>
+  <div class="ctl">
+    <input id="q" type="search" placeholder="Buscar nome ou rua" aria-label="Buscar">
+    <select id="fB" aria-label="Bairro"></select>
+    <select id="fN" aria-label="Nicho"></select>
+    <select id="fK" aria-label="Necessidade"></select>
+    <select id="fP" aria-label="Prioridade"><option value="">Toda prioridade</option><option>Alta</option><option>Média</option><option>Baixa</option></select>
+    <select id="fS" aria-label="Status"><option value="">Todo status</option><option>A contatar</option><option>Contatado</option><option>Respondeu</option><option>Fechado</option><option>Sem interesse</option></select>
+    <select id="srt" aria-label="Ordenar"><option value="p">Ordenar por prioridade</option><option value="v">Mais avaliações</option><option value="n">Nome A–Z</option></select>
+  </div>
+  <div class="row">
+    <button class="btn g" id="odonto" aria-pressed="false">Odontologia sem site</button>
+    <button class="btn g" id="onlyWa" aria-pressed="false">Só com WhatsApp</button>
+    <button class="btn g" id="onlyCf" aria-pressed="false">Só confirmados na ficha</button>
+    <button class="btn g" id="hideX" aria-pressed="true">Ocultar redes e órgãos públicos</button>
+    <button class="btn wa" id="qStart">Começar envios pelo WhatsApp</button>
+    <button class="btn g" id="csv">Copiar lista filtrada (planilha)</button>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="row"><button class="btn g" id="more">Mostrar mais</button></div>
+  <p class="note">Fonte: resultados do Google Maps para 17 nichos em Bento Ribeiro, Marechal Hermes, Oswaldo Cruz, Vila Valqueire, Madureira, Campinho e Rocha Miranda. Nos negócios marcados "Conferido na ficha do Google", o link do perfil foi lido na própria ficha; nos demais veio da listagem, que às vezes esconde o site. Mesmo sem site no Google, o negócio pode ter um Instagram que não está ligado ao perfil. Sites próprios foram abertos um a um para checar se estão no ar, se funcionam no celular e se o rodapé está atualizado; os que bloquearam a checagem automática contam como "site ok".</p>
+</div></section>
+<div id="qbar" role="region" aria-label="Fila de envio"><div class="in"></div></div>
+<script>
+{
+const K={NONE:['Sem site: criar site + identidade','#d9480f'],ID:['Identidade visual primeiro','#b7791f'],SOC:['Só rede social: criar site','#2563eb'],BOOK:['Só link de agendamento ou cardápio: criar site','#0891b2'],FIX:['Site precisa de repaginação','#0f766e'],IG:['Site ok: artes para Instagram','#64748b'],X:['Rede, franquia ou órgão público','#a3acb5']};
+const PK0={A:{n:'Presença Completa',i:'identidade visual (logo, cores, cartão), site de uma página com botão de WhatsApp e mapa',pv:'um esboço da logo e da página inicial do site com o nome de vocês',opt:1,ks:'NONE'},
+E:{n:'Identidade Visual',i:'logo, paleta de cores, tipografia e manual rápido da marca',pv:'duas opções de logo aplicadas na fachada e no cartão de vocês',opt:1,ks:'ID'},
+B:{n:'Site Profissional',i:'site responsivo de uma página com domínio, botão de WhatsApp, mapa e lista de serviços',pv:'a página inicial do site já montada com o nome e os serviços de vocês',opt:1,ks:'SOC, BOOK'},
+C:{n:'Repaginação Completa',i:'site novo e responsivo, conteúdo migrado, ajuste para aparecer no Google da região',pv:'a nova página inicial do site, para vocês compararem com a atual',opt:1,ks:'FIX'},
+D:{n:'Instagram em Dia',i:'artes mensais entre posts e stories, com a identidade do negócio aplicada',pv:'3 artes de exemplo para o Instagram com a identidade de vocês',ks:'IG'}};
+const NEEDPK={NONE:'A',ID:'E',SOC:'B',BOOK:'B',FIX:'C',IG:'D'};
+const SOC=/instagram|facebook|wa\.me|wa\.link|whatsapp|taplink|linktr|lastlink|bit\.ly|tiktok/i,BOOK=/appbarber|trinks|doctoralia|sheerme|avec\.app|agenda\.link|gendo\.app|booksy|ola\.click|anota\.ai|saipos|ifood|instadelivery|appsimpliza|reservego|lojalocal|simples\.vet|g2otech/i,AMA=/blogspot|ueniweb|github\.io|vercel\.app|edgeone|tumblr|wixsite|negocio\.site|sites\.google|lovable\.app|kasaweb/i;
+const FR=/odonto ?company|oral ?sin|orthopride|amor ?sa[uú]de|leve ?sa[uú]de|camim|odontix|sorria ?prime|apaixonados ?por|rio ?odonto|redeodonto|rede ?d.?or|nortedor|gndi|notredame|smart ?fit|bodytech|selfit|cobasi|petz|bob'?s|mc ?donald|burger king|subway|spoleto|habib|giraffas|china in box|[oó]ticas? carol|[oó]ticas? diniz|chilli beans|riachuelo|renner|\bc&a\b|casa show|dr\.? ?consulta|unimed|hapvida|amil\b|\bupa\b|cl[ií]nica da fam[ií]lia|\bcms\b|centro municipal|super ?muscle|cacau show|botic[aá]rio|pizza hut|domino|kfc|rio\.rj\.gov|arcgis|sorridents|odontoclinic/i;
+const FRO=/petrobras|\bshell\b|equinor|totalenergies|\bbp\b|halliburton|schlumberger|\bslb\b|baker ?hughes|modec|sbm offshore|subsea ?7|technip|transpetro|exxon|repsol|petronas|chevron|saipem|vallourec|\bprio\b|karoon|ocyan|constellation|bourbon|oceaneering|weatherford|tenaris|wilson ?sons|\bnov\b|ge vernova|siemens|marinha|capitania/i;
+const OFFI='site dinâmico, profissional e responsivo, com páginas de serviços, certificações, estrutura e áreas atendidas, cotação direto pelo WhatsApp e pronto para aparecer no Google';
+const PL=[[/instagram/i,'Instagram'],[/facebook/i,'Facebook'],[/wa\.me|wa\.link|whatsapp/i,'WhatsApp'],[/taplink|linktr|lastlink|bit\.ly/i,'link da bio'],[/appbarber/i,'AppBarber'],[/trinks/i,'Trinks'],[/doctoralia/i,'Doctoralia'],[/sheerme/i,'Sheerme'],[/avec/i,'Avec'],[/agenda\.link/i,'Agenda.link'],[/gendo/i,'Gendo'],[/booksy/i,'Booksy'],[/ola\.click/i,'OlaClick'],[/anota\.ai/i,'Anota AI'],[/saipos/i,'Saipos'],[/ifood/i,'iFood'],[/instadelivery/i,'Instadelivery'],[/appsimpliza/i,'Simpliza'],[/reservego/i,'ReserveGo'],[/lojalocal/i,'Loja Local'],[/simples\.vet/i,'Simples Vet'],[/g2otech/i,'G2O']];
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ls={get(k,d){try{const v=localStorage.getItem('pbr_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pbr_'+k,JSON.stringify(v))}catch(e){}}};
+const PK=PK0;
+const today=new Date(),dv=new Date(today.getFullYear(),today.getMonth(),today.getDate()+15),pad=n=>String(n).padStart(2,'0');
+const me={name:ls.get('name',''),role:ls.get('role','designer e criador de sites')};
+const ST=ls.get('st',{});let L=[],shown=40,odonto=false,hideX=true,onlyCf=false,onlyWa=false;
+const SEMK=['NONE','ID','SOC','BOOK'];
+const brl=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:0});
+function classify(l){
+  l.vn=parseInt(String(l.v||'0').replace(/\./g,''))||0;l.rn=parseFloat(String(l.r||'0').replace(',','.'))||0;
+  const s=l.s||'';let dom='';try{dom=s?new URL(s).hostname.replace(/^www\./,''):''}catch(e){dom=s}
+  l.dom=dom;l.why=[];
+  l.off=l.ni==='Offshore';
+  if(FR.test(l.n)||FR.test(s)||FR.test(l.c)||(l.off&&FRO.test(l.n+' '+s)))l.k='X';
+  else if(!s)l.k=(l.vn<10&&!l.off)?'ID':'NONE';
+  else if(SOC.test(s)){l.k='SOC';l.plat=(PL.find(p=>p[0].test(s))||[0,'rede social'])[1]}
+  else if(BOOK.test(s)){l.k='BOOK';l.plat=(PL.find(p=>p[0].test(s))||[0,'agendamento'])[1]}
+  else{
+    if(l.sc==='000')l.why.push('o site não está abrindo');
+    if(l.sc==='404'||l.sc==='500')l.why.push('o endereço cai numa página de erro');
+    if(AMA.test(s)||/blogspot|ueni/i.test(l.g))l.why.push('ele está num endereço de plataforma gratuita, não no domínio de vocês');
+    if(l.sc==='200'&&l.vp==='0')l.why.push('ele não se adapta à tela do celular');
+    if(l.yr&&+l.yr<=2021)l.why.push('o rodapé ainda mostra '+l.yr+', o que passa a impressão de site abandonado');
+    l.k=l.why.length?'FIX':'IG';
+  }
+  l.pr=l.k==='X'?'Baixa':(l.vn>=50&&l.k!=='IG')?'Alta':(l.vn>=10||l.k==='FIX')?'Média':'Baixa';
+  l.ps={Alta:0,'Média':1,Baixa:2}[l.pr];l.id=l.n+'|'+l.a;
+}
+function niLow(n){return({'Clínica médica':'clínica médica','Salão de beleza':'salão de beleza','Oficina mecânica':'oficina mecânica','Loja de roupas':'loja de roupas','Material de construção':'material de construção','Pet shop':'pet shop','Veterinário':'clínica veterinária','Estética':'clínica de estética','Advocacia':'advogado','Contabilidade':'contador'})[n]||n.toLowerCase()}
+function msg(l){
+  const p=PK[NEEDPK[l.k]];if(!p)return '';
+  const nm=(me.name||'').replace(/^\s*(aqui é|me chamo|sou)\s+/i,'').trim();
+  const rg=l.off?'':' aqui da região';
+  const who=nm?`Me chamo ${nm}, sou ${me.role}${rg}.`:`Sou ${me.role}${rg}.`;
+  const city=l.b.split('/')[0].replace(/ \(\w\w\)$/,'');
+  const hi=(l.vn>=10&&l.rn>=4.5)?`Vi a ${l.n} no Google Maps: nota ${l.r} com ${l.vn} avaliações. Parabéns pelo trabalho!`:`Encontrei a ${l.n} no Google Maps, ${l.off?'em':'aqui em'} ${city}.`;
+  const OS='No setor offshore, operadoras, armadores e contratantes pesquisam o fornecedor antes de qualquer reunião ou cotação, muitas vezes pelo celular, e quem transporta e cuida de pessoas (troca de turma, traslado até porto, base e heliponto) precisa passar confiança logo de cara.';
+  const need=l.off?{NONE:`Reparei que vocês ainda não têm um site ligado ao perfil do Google. ${OS} Um *site dinâmico, profissional e responsivo* faz essa primeira impressão por vocês.`,
+  SOC:`Vi que o perfil de vocês no Google leva direto para o ${l.plat}. ${OS} Um *site dinâmico, profissional e responsivo*, com o nome de vocês, passa muito mais credibilidade que uma rede social.`,
+  BOOK:`Vi que o link de vocês no Google leva para uma página de terceiros (${l.plat}). ${OS} Um *site dinâmico, profissional e responsivo*, com o nome de vocês, passa muito mais credibilidade.`,
+  FIX:`Dei uma olhada no site ${l.dom} e notei que ${l.why.join('; e ')}. ${OS} Um *site dinâmico, profissional e responsivo* evita perder contratos por isso.`,
+  IG:`O site de vocês já está no ar. ${OS} O próximo passo é manter Instagram e LinkedIn com o mesmo padrão profissional, com posts e stories toda semana.`}[l.k]:{NONE:`Reparei que vocês ainda não têm um site ligado ao perfil do Google. Hoje muita gente pesquisa "${niLow(l.ni)} em ${l.b.split('/')[0]}" antes de escolher, e quem aparece com site e Instagram bem cuidados leva esse cliente.`,
+  ID:`Como o perfil de vocês ainda está ganhando avaliações, uma identidade visual forte, com logo, cores e um padrão para as redes, ajuda muito a ser lembrado no bairro.`,
+  SOC:`Vi que o perfil de vocês no Google leva direto para o ${l.plat}. Funciona, mas um site próprio passa mais confiança, aparece melhor nas buscas e reúne WhatsApp, endereço e serviços num lugar só.`,
+  BOOK:`Vi que o link de vocês no Google leva para a página de agendamento do ${l.plat}. Um site com o nome de vocês passa mais confiança, e o mesmo agendamento continua funcionando dentro dele.`,
+  FIX:`Dei uma olhada no site ${l.dom} e notei que ${l.why.join('; e ')}. Isso faz muita gente desistir antes de chamar vocês.`,
+  IG:`O site de vocês já está no ar. O próximo passo é deixar o Instagram com o mesmo cuidado, com posts e stories profissionais toda semana.`}[l.k];
+  return `Olá, tudo bem? ${who}\n\n${hi} ${need}\n\nPor isso queria te oferecer uma *prévia gratuita e sem compromisso*: preparo ${p.pv}, sem custo nenhum. Se gostarem, a gente conversa sobre o serviço completo (${p.n}: ${l.off&&['A','B','C'].includes(NEEDPK[l.k])?(NEEDPK[l.k]==='A'?'identidade visual e ':NEEDPK[l.k]==='C'?'conteúdo migrado e ':'')+OFFI:p.i})${p.opt?', e, se quiserem, posso incluir como opcional 6 artes experimentais para o Instagram'+(l.off?' e o LinkedIn':''):''}. Se não gostarem, tudo certo.\n\nPosso preparar e te mandar?\n\nDesde já agradeço pela sua atenção e aguardo um possível retorno.\n\nAlexandre Junior | CEO @CREATIVEDESIGN.AJ`;
+}
+function wa(l){
+  const t='?text='+encodeURIComponent(msg(l)),s=l.s||'';
+  const m=s.match(/wa\.me\/(\d{10,13})/)||s.match(/whatsapp\.com\/send\/?\?phone=(\d{10,13})/);
+  if(m){const n=m[1].replace(/^55(?=\d{10,11}$)/,'');return{u:'https://wa.me/55'+n+t,k:'perfil'}}
+  const d=(l.p||'').replace(/\D/g,'');
+  if(/^\d{2}9\d{8}$/.test(d))return{u:'https://wa.me/55'+d+t,k:'cel'};
+  if(/^\d{10}$/.test(d))return{u:'https://wa.me/55'+d+t,k:'fixo'};
+  return null;
+}
+function filt(){
+  const q=$('q').value.trim().toLowerCase(),b=$('fB').value,n=$('fN').value,k=$('fK').value,p=$('fP').value,s=$('fS').value;
+  let r=L.filter(l=>(!q||(l.n+' '+l.a).toLowerCase().includes(q))&&(!b||l.b===b)&&(!n||l.ni===n)&&(!onlyCf||l.cf===1)&&(!onlyWa||(w=>w&&w.k!=='fixo')(wa(l)))&&(!k||(k==='CONF'?(l.cf===1&&SEMK.includes(l.k)):k==='SEM'?SEMK.includes(l.k):k==='SB'?['SOC','BOOK'].includes(l.k):l.k===k))&&(!p||l.pr===p)&&(!s||(ST[l.id]||'A contatar')===s)&&(!hideX||k==='X'||l.k!=='X')&&(!odonto||(l.ni==='Dentista'&&['NONE','ID','SOC','BOOK'].includes(l.k))));
+  const o=$('srt').value;r.sort(o==='n'?(a,c)=>a.n.localeCompare(c.n):o==='v'?(a,c)=>c.vn-a.vn:(a,c)=>a.ps-c.ps||c.vn-a.vn);return r;
+}
+function card(l){
+  const kk=K[l.k],p=PK[NEEDPK[l.k]],w=wa(l),st=ST[l.id]||'A contatar';
+  const site=l.s?`<a href="${esc(l.s)}" target="_blank" rel="noopener">${esc(l.dom||'link')}</a>`:'sem site no Google';
+  const maps='https://www.google.com/maps/search/'+encodeURIComponent(l.n+' '+l.a+' Rio de Janeiro');
+  const why=l.k==='FIX'?`<div class="why">Problemas: ${esc(l.why.join('; '))}.</div>`:l.k==='IG'&&/^(406|403|301)$/.test(l.sc)?`<div class="why m">Site não pôde ser checado automaticamente; confira antes de abordar.</div>`:'';
+  return `<article class="c"><div><h3>${esc(l.n)}</h3>
+  <div class="m">${esc(l.ni)} · ${esc(l.b)}${l.a?' · '+esc(l.a):''}</div>
+  <div class="m">${l.rn?'Nota '+esc(l.r)+' ('+l.vn+' avaliações) · ':''}${l.p?esc(l.p)+' · ':''}${site}</div>
+  <span class="tag"><i style="background:${kk[1]}"></i>${esc(kk[0])}</span><span class="tag">Prioridade ${esc(l.pr)}</span><span class="tag">${l.cf===1?'Conferido na ficha do Google':'Site a confirmar na ficha'}</span>${why}
+  <div class="row"><select data-id="${esc(l.id)}" aria-label="Status do lead">${['A contatar','Contatado','Respondeu','Fechado','Sem interesse','Sem WhatsApp'].map(o=>`<option${o===st?' selected':''}>${o}</option>`).join('')}</select><a class="btn g" href="${esc(maps)}" target="_blank" rel="noopener">Ver no Maps</a></div></div>
+  <div>${p?`<div class="offer">${esc(p.n)} · prévia grátis: ${esc(p.pv)}</div><div class="msg">${esc(msg(l))}</div>
+  <div class="row"><button class="btn" data-copy="${esc(l.id)}">Copiar mensagem</button>${w?`<a class="btn wa" href="${esc(w.u)}" target="_blank" rel="noopener">${w.k==='fixo'?'Tentar no WhatsApp (fixo)':'Enviar no WhatsApp'}</a><span class="m">${w.k==='perfil'?'WhatsApp do perfil no Google':w.k==='fixo'?'Fixo pode ter WhatsApp Business: '+esc(l.p):esc(l.p)}</span>`:'<span class="m">Sem telefone no Google</span>'}</div>`:'<div class="m">Rede, franquia ou órgão público: decisões de marketing costumam ser centralizadas, por isso não entra na lista de abordagem.</div>'}</div></article>`;
+}
+function render(){
+  const r=filt();$('cnt').textContent=r.length+' de '+L.length+' negócios';
+  $('list').innerHTML=r.length?r.slice(0,shown).map(card).join(''):'<div class="empty">Nenhum negócio com esses filtros.</div>';
+  $('more').style.display=r.length>shown?'':'none';
+}
+function head(){
+  const c={};for(const l of L)c[l.k]=(c[l.k]||0)+1;
+  const sem=(c.NONE||0)+(c.ID||0)+(c.SOC||0)+(c.BOOK||0),act=L.filter(l=>l.k!=='X').length;
+  const cfN=L.filter(l=>l.cf===1).length,conf=L.filter(l=>l.cf===1&&SEMK.includes(l.k)).length;
+  const off=L.filter(l=>l.off),offC=off.filter(l=>SEMK.includes(l.k)).length,cfB=cfN-off.length;
+  $('ttl').textContent=`${conf} negócios confirmados sem site próprio: Bento Ribeiro e região, mais o setor offshore no litoral`;
+  $('sub').textContent=`Conferi uma a uma as fichas no Google dos ${cfB} negócios de prioridade alta perto de Bento Ribeiro (50 ou mais avaliações). O nicho Offshore reúne ${off.length} empresas do setor e de transporte e logística de pessoas em ${new Set(off.map(l=>l.b)).size} cidades do litoral, do RJ ao CE; ${offC} delas não têm site próprio. Outros ${c.FIX||0} têm site com problema. Nos demais ${act-cfN} a listagem do Google pode esconder o site: confirme na ficha (botão Ver no Maps) antes de abordar. Levantamento em 08/12/2026, em 7 bairros e 17 nichos; ${c.X||0} redes, franquias e órgãos públicos ficaram de fora.`;
+  const tiles=[['CONF',conf,'confirmados sem site próprio',1],['SEM',sem,'sem site próprio, incluindo a confirmar'],['NONE',c.NONE||0,'sem site e já estabelecidos'],['ID',c.ID||0,'precisam de identidade visual'],['SB',(c.SOC||0)+(c.BOOK||0),'só com rede social ou agendamento'],['FIX',c.FIX||0,'com site para repaginar'],['IG',c.IG||0,'com site ok: artes para Instagram']];
+  $('kpis').innerHTML=tiles.map(t=>`<button class="k${t[3]?' key':''}" data-k="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('');
+  const by={};for(const l of L){if(l.k==='X'||l.cf!==1)continue;(by[l.ni]=by[l.ni]||{t:0})[l.k]=(by[l.ni][l.k]||0)+1;by[l.ni].t++}
+  const ord=['NONE','ID','SOC','BOOK','FIX'],rows=Object.entries(by).map(([n,o])=>[n,o,ord.reduce((s,k)=>s+(o[k]||0),0)/o.t]).sort((a,b)=>b[2]-a[2]);
+  $('bars').innerHTML=rows.map(([n,o,f])=>`<button class="bar" data-n="${esc(n)}"><span>${esc(n)}</span><span class="tr">${ord.map(k=>o[k]?`<i style="width:${o[k]/o.t*100}%;background:${K[k][1]}" title="${esc(K[k][0])}: ${o[k]}"></i>`:'').join('')}</span><em>${Math.round(f*100)}% de ${o.t}</em></button>`).join('');
+  $('leg').innerHTML=ord.map(k=>`<span><i style="background:${K[k][1]}"></i>${esc(K[k][0])}</span>`).join('');
+}
+function pk(){
+  $('pk').innerHTML=Object.entries(PK).map(([k,p])=>`<div class="p"><h3>${esc(p.n)}</h3><small>${esc(p.i)}.<br>Para: ${esc(p.ks.split(', ').map(x=>K[x][0]).join('; '))}.</small>
+  <div class="pv"><b>Prévia grátis:</b> ${esc(p.pv)}.</div>${p.opt?'<small><b>Opcional:</b> 6 artes experimentais para o Instagram.</small>':''}</div>`).join('');
+}
+function opts(){
+  const u=f=>[...new Set(L.map(f))].sort((a,b)=>a.localeCompare(b));
+  $('fB').innerHTML='<option value="">Todos os bairros e cidades</option>'+u(l=>l.b).map(x=>`<option>${esc(x)}</option>`).join('');
+  $('fN').innerHTML='<option value="">Todos os nichos</option>'+u(l=>l.ni).map(x=>`<option>${esc(x)}</option>`).join('');
+  $('fK').innerHTML='<option value="">Toda necessidade</option><option value="CONF">Confirmados sem site próprio</option><option value="SEM">Qualquer sem site próprio</option><option value="SB">Só rede social ou agendamento</option>'+Object.entries(K).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+}
+function reset(){shown=40;render()}
+['q','fB','fN','fP','fS','srt'].forEach(id=>$(id).addEventListener('input',reset));
+$('fK').addEventListener('input',()=>{if($('fK').value==='X'){hideX=false;$('hideX').classList.remove('on');$('hideX').setAttribute('aria-pressed','false')}reset()});
+$('more').onclick=()=>{shown+=40;render()};
+$('odonto').onclick=e=>{odonto=!odonto;e.currentTarget.classList.toggle('on',odonto);e.currentTarget.setAttribute('aria-pressed',odonto);if(odonto){$('fN').value='';$('fK').value=''}reset()};
+$('onlyWa').onclick=e=>{onlyWa=!onlyWa;e.currentTarget.classList.toggle('on',onlyWa);e.currentTarget.setAttribute('aria-pressed',onlyWa);reset()};
+$('onlyCf').onclick=e=>{onlyCf=!onlyCf;e.currentTarget.classList.toggle('on',onlyCf);e.currentTarget.setAttribute('aria-pressed',onlyCf);reset()};
+$('hideX').onclick=e=>{hideX=!hideX;e.currentTarget.classList.toggle('on',hideX);e.currentTarget.setAttribute('aria-pressed',hideX);reset()};
+$('hideX').classList.add('on');
+$('kpis').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;$('fK').value=b.dataset.k;odonto=false;$('odonto').classList.remove('on');$('fN').value='';reset();$('list').scrollIntoView({behavior:'smooth'})};
+$('bars').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;$('fN').value=b.dataset.n;odonto=false;$('odonto').classList.remove('on');reset();$('q').scrollIntoView({behavior:'smooth'})};
+[['meName','name'],['meRole','role']].forEach(([id,k])=>{$(id).value=me[k];$(id).addEventListener('input',()=>{me[k]=$(id).value;ls.set(k,me[k]);render()})});
+$('list').addEventListener('change',e=>{const s=e.target.closest('select[data-id]');if(!s)return;ST[s.dataset.id]=s.value;ls.set('st',ST);if($('fS').value)render()});
+async function copy(t,btn,lab){try{await navigator.clipboard.writeText(t);btn.textContent='Copiado'}catch(e){btn.textContent='Não foi possível copiar'}setTimeout(()=>btn.textContent=lab,1600)}
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const l=L.find(x=>x.id===b.dataset.copy);copy(msg(l),b,'Copiar mensagem')});
+$('csv').onclick=e=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const r=filt();const t=['Nome\tNicho\tBairro\tEndereço\tTelefone\tNota\tAvaliações\tSite\tNecessidade\tServiço\tPrévia grátis\tPrioridade\tStatus\tMensagem'].concat(r.map(l=>{const p=PK[NEEDPK[l.k]];return [l.n,l.ni,l.b,l.a,l.p,l.r,l.vn,l.s,K[l.k][0],p?p.n:'',p?p.pv:'',l.pr,ST[l.id]||'A contatar',msg(l)].map(q).join('\t')})).join('\n');copy(t,e.currentTarget,'Copiar lista filtrada (planilha)')};
+let Q=[],qi=0,qLast=null;const LIM=20;
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const sentToday=()=>{const s=ls.get('sent',{});return s[dkey()]||0};
+const addSent=(n=1)=>{const s=ls.get('sent',{});s[dkey()]=Math.max(0,(s[dkey()]||0)+n);ls.set('sent',s)};
+const qMsg=(t,x)=>{$('qbar').querySelector('.in').innerHTML=`<div class="who"><b>${t}</b>${x}</div>${qLast?'<button class="btn g" id="qNo">Anterior não tem WhatsApp</button>':''}<button class="btn g" id="qStop">Fechar</button>`};
+const capMsg=()=>qMsg('Limite de hoje atingido',`Você já abriu ${LIM} conversas hoje. Amanhã a fila libera mais ${LIM}, continuando de onde parou.`);
+function qShow(){
+  while(qi<Q.length&&!wa(Q[qi]))qi++;
+  if(sentToday()>=LIM)return capMsg();
+  if(qi>=Q.length)return qMsg('Fila concluída',`Os enviados ficaram marcados como "Contatado". Hoje: ${sentToday()} de ${LIM}.`);
+  const l=Q[qi],w=wa(l);
+  $('qbar').querySelector('.in').innerHTML=`<div class="who"><b>${esc(l.n)}</b>Hoje: ${sentToday()} de ${LIM} · ${esc(l.ni)} · ${esc(l.b)}${w.k==='fixo'?' · telefone fixo':''}</div><a class="btn wa" id="qGo" href="${esc(w.u)}" target="_blank" rel="noopener">Abrir WhatsApp e ir para o próximo</a><button class="btn g" id="qSkip">Pular</button>${qLast?`<button class="btn g" id="qNo" title="${esc(qLast.n)}">Anterior não tem WhatsApp</button>`:''}<button class="btn g" id="qStop">Parar</button>`;
+}
+$('qStart').onclick=()=>{
+  Q=filt().filter(l=>wa(l)&&!['Contatado','Respondeu','Fechado','Sem interesse','Sem WhatsApp'].includes(ST[l.id]||'')).sort((a,b)=>(wa(a).k==='fixo')-(wa(b).k==='fixo'));qi=0;qLast=null;
+  $('qbar').classList.add('on');
+  if(sentToday()>=LIM)return capMsg();
+  if(!Q.length)return qMsg('Nada para enviar','Nenhum negócio desta lista tem WhatsApp ou todos já foram contatados.');
+  qShow();
+};
+$('qbar').addEventListener('click',e=>{
+  const t=e.target.closest('a,button');if(!t)return;
+  if(t.id==='qGo'){const l=Q[qi];ST[l.id]='Contatado';ls.set('st',ST);addSent();qLast=l;qi++;setTimeout(()=>{qShow();render()},300)}
+  else if(t.id==='qSkip'){qi++;qLast=null;qShow()}
+  else if(t.id==='qNo'&&qLast){ST[qLast.id]='Sem WhatsApp';ls.set('st',ST);addSent(-1);qLast=null;qShow();render()}
+  else if(t.id==='qStop'){$('qbar').classList.remove('on')}
+});
+$('list').addEventListener('click',e=>{const a=e.target.closest('a.btn.wa');if(!a)return;const s=a.closest('article')?.querySelector('select[data-id]');if(!s)return;if((ST[s.dataset.id]||'A contatar')==='A contatar'){ST[s.dataset.id]='Contatado';ls.set('st',ST);addSent();s.value='Contatado'}});
+$('list').innerHTML='<div class="empty" id="ld">Carregando os negócios…</div>';
+fetch('leads.json').then(r=>r.json()).then(d=>{L=d;L.forEach(classify);head();pk();opts();render()}).catch(()=>{$('list').innerHTML='<div class="empty">Não foi possível carregar os dados.</div>'});
+}
+</script>
+</body>
+</html>
